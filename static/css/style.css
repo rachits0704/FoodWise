@@ -1,0 +1,1662 @@
+
+/* General Website Design */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f4;
+    color: #333333;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: #198754;
+    color: white;
+    padding: 20px 40px;
+}
+
+.navbar h2 {
+    margin: 0;
+}
+
+/* Main Container */
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Welcome Section */
+.welcome {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.welcome h1 {
+    color: #198754;
+    font-size: 36px;
+}
+
+.welcome p {
+    font-size: 18px;
+    color: #555555;
+}
+
+/* Restaurant Cards */
+.restaurant-card {
+    background-color: white;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.restaurant-card h3 {
+    color: #198754;
+}
+
+/* Dashboard Button */
+.dashboard-button {
+    display: inline-block;
+    background-color: #198754;
+    color: white;
+    padding: 12px 20px;
+    margin-top: 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.dashboard-button:hover {
+    background-color: #146c43;
+}
+
+/* Back Button */
+.back-button {
+    display: inline-block;
+    background-color: #555555;
+    color: white;
+    padding: 12px 20px;
+    margin-top: 15px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.back-button:hover {
+    background-color: #333333;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.dashboard-card h3 {
+    color: #198754;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card p {
+    color: #555555;
+    font-size: 16px;
+}
+
+/* Dashboard Card Hover Effect */
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Mobile Screen Design */
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h1 {
+        font-size: 28px;
+    }
+
+    .navbar {
+        padding: 15px 20px;
+    }
+}
+
+/* Inventory Management Page */
+
+.inventory-section {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 30px;
+}
+
+.inventory-section h2 {
+    color: #198754;
+    margin-top: 0;
+}
+
+/* Inventory Table */
+
+.inventory-table-container {
+    overflow-x: auto;
+    margin-top: 25px;
+}
+
+.inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.inventory-table th {
+    background-color: #198754;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+.inventory-table td {
+    padding: 15px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.inventory-table tr:hover {
+    background-color: #f4f7f4;
+}
+
+/* Edit Button */
+
+.edit-button {
+    background-color: #198754;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Delete Button */
+
+.delete-button {
+    background-color: #dc3545;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Disabled Buttons */
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Mobile Responsive Inventory */
+
+@media (max-width: 768px) {
+    .inventory-section {
+        padding: 15px;
+    }
+
+    .inventory-table th,
+    .inventory-table td {
+        padding: 10px;
+        font-size: 14px;
+    }
+}
+
+/* Add Ingredient Form */
+
+.form-container {
+    max-width: 600px;
+    margin: 30px auto;
+    background-color: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Form Groups */
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #333333;
+}
+
+/* Input Fields */
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+    background-color: white;
+}
+
+/* Input Focus */
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid #198754;
+    border-color: #198754;
+}
+
+/* Save Ingredient Button */
+
+.form-container .dashboard-button {
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Cancel Button */
+
+.form-container .back-button {
+    margin-left: 10px;
+}
+
+/* Mobile Responsive Form */
+
+@media (max-width: 768px) {
+    .form-container {
+        padding: 20px;
+    }
+
+    .form-container .dashboard-button,
+    .form-container .back-button {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+        margin-left: 0;
+    }
+}
+
+/* Edit Ingredient Link */
+
+.edit-button {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.edit-button:hover {
+    background-color: #146c43;
+}
+
+/* Delete Ingredient Form */
+
+.delete-form {
+    display: inline-block;
+    margin: 0;
+}
+
+.delete-button {
+    font-size: 14px;
+}
+
+.delete-button:hover {
+    background-color: #bb2d3b;
+}
+
+/* Food Waste Management Page */
+
+.waste-section {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 30px;
+}
+
+.waste-section h2 {
+    color: #198754;
+    margin-top: 0;
+}
+
+/* Food Waste Table Container */
+
+.waste-table-container {
+    overflow-x: auto;
+    margin-top: 25px;
+}
+
+/* Food Waste Table */
+
+.waste-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.waste-table th {
+    background-color: #198754;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+.waste-table td {
+    padding: 15px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.waste-table tr:hover {
+    background-color: #f4f7f4;
+}
+
+/* Mobile Responsive Food Waste Page */
+
+@media (max-width: 768px) {
+
+    .waste-section {
+        padding: 15px;
+    }
+
+    .waste-table th,
+    .waste-table td {
+        padding: 10px;
+        font-size: 14px;
+    }
+}
+
+/* Sales Management Page */
+
+.sales-section {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 30px;
+}
+
+.sales-section h2 {
+    color: #198754;
+    margin-top: 0;
+}
+
+
+/* Sales Table */
+
+.sales-table-container {
+    overflow-x: auto;
+    margin-top: 25px;
+}
+
+.sales-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sales-table th {
+    background-color: #198754;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+.sales-table td {
+    padding: 15px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.sales-table tr:hover {
+    background-color: #f4f7f4;
+}
+
+
+/* Record Sale Button */
+
+.sales-section .dashboard-button {
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.sales-section .dashboard-button:disabled {
+    cursor: not-allowed;
+}
+
+
+/* Mobile Responsive Sales Page */
+
+@media (max-width: 768px) {
+
+    .sales-section {
+        padding: 15px;
+    }
+
+    .sales-table th,
+    .sales-table td {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+}
+
+/* Sales Summary Cards */
+
+.sales-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.sales-summary .summary-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    border-top: 4px solid #198754;
+}
+
+.sales-summary .summary-card h3 {
+    color: #555555;
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.sales-summary .summary-card p {
+    color: #198754;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Responsive Sales Summary */
+
+@media (max-width: 768px) {
+
+    .sales-summary {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .sales-summary .summary-card {
+        padding: 20px;
+    }
+
+    .sales-summary .summary-card p {
+        font-size: 28px;
+    }
+
+}
+
+
+/* Historical Dataset Notice */
+
+.dataset-notice {
+    background-color: #fff8e5;
+    border-left: 5px solid #e0a800;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    color: #665200;
+}
+
+.dataset-notice strong {
+    font-size: 18px;
+}
+
+.dataset-notice p {
+    margin-top: 10px;
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+
+/* Sales Pagination */
+
+.pagination-container {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #dddddd;
+    text-align: center;
+}
+
+.pagination-info {
+    color: #555555;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pagination-button {
+    display: inline-block;
+    background-color: #198754;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.pagination-button:hover {
+    background-color: #146c43;
+}
+
+.pagination-button.disabled {
+    background-color: #e5e5e5;
+    color: #888888;
+    cursor: not-allowed;
+}
+
+.pagination-current {
+    font-size: 15px;
+    font-weight: bold;
+    color: #333333;
+    padding: 10px 15px;
+}
+
+
+/* Responsive Pagination */
+
+@media (max-width: 768px) {
+
+    .pagination {
+        gap: 8px;
+    }
+
+    .pagination-button {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .pagination-current {
+        font-size: 14px;
+    }
+
+    .dataset-notice {
+        padding: 15px;
+    }
+
+}
+
+/* ========================================
+   DEMAND FORECASTING MODULE
+======================================== */
+
+/* Historical Forecast Notice */
+
+.forecast-notice {
+    background-color: #fff8e1;
+    border-left: 5px solid #e0ad00;
+    padding: 20px 25px;
+    border-radius: 8px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.forecast-notice h3 {
+    color: #806000;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.forecast-notice p {
+    color: #665500;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* Forecast Summary Cards */
+
+.forecast-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.forecast-summary .summary-card,
+.forecast-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    border-top: 4px solid #198754;
+}
+
+.forecast-summary h3 {
+    color: #555555;
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.forecast-summary p {
+    color: #198754;
+    font-size: 26px;
+    font-weight: bold;
+    margin: 0;
+}
+
+
+/* Forecast Results Section */
+
+.forecast-section {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.forecast-section h2 {
+    color: #198754;
+    margin-top: 0;
+}
+
+.forecast-section p {
+    color: #555555;
+    line-height: 1.6;
+}
+
+
+/* Forecast Table */
+
+.forecast-table-container {
+    overflow-x: auto;
+    margin-top: 25px;
+}
+
+.forecast-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.forecast-table th {
+    background-color: #198754;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+.forecast-table td {
+    padding: 15px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.forecast-table tr:hover {
+    background-color: #f4f7f4;
+}
+
+
+/* Model Performance Section */
+
+.model-performance {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.model-performance h2 {
+    color: #198754;
+    margin-top: 0;
+}
+
+.performance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.performance-card {
+    background-color: #f4f7f4;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    border-top: 4px solid #198754;
+}
+
+.performance-card h3 {
+    color: #555555;
+    font-size: 18px;
+    margin-top: 0;
+}
+
+.performance-card p {
+    color: #198754;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+
+/* Forecast Error Message */
+
+.forecast-error {
+    background-color: #f8d7da;
+    color: #842029;
+    padding: 20px;
+    border-left: 5px solid #dc3545;
+    border-radius: 8px;
+    margin-top: 30px;
+}
+
+
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+
+    .forecast-summary {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .performance-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .forecast-section,
+    .model-performance {
+        padding: 15px;
+    }
+
+    .forecast-table th,
+    .forecast-table td {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .forecast-summary p {
+        font-size: 24px;
+    }
+
+}
+
+/* ========================================
+   FINAL FORECAST STYLING
+======================================== */
+
+/* Machine Learning Performance Cards */
+
+.forecast-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.forecast-metrics .summary-card {
+    background-color: #f4f7f4;
+    padding: 25px;
+    border-radius: 12px;
+    border-top: 4px solid #198754;
+    text-align: center;
+}
+
+.forecast-metrics .summary-card h3 {
+    color: #555555;
+    font-size: 17px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.forecast-metrics .summary-card p {
+    color: #198754;
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.forecast-metrics .summary-card span {
+    display: block;
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* Food Preparation Recommendation */
+
+.forecast-recommendation {
+    background-color: #e7f3eb;
+    border-left: 5px solid #198754;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+.forecast-recommendation h3 {
+    color: #198754;
+    font-size: 21px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.forecast-recommendation p {
+    color: #444444;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.forecast-recommendation p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Mobile Responsive Styling */
+
+@media (max-width: 768px) {
+
+    .forecast-metrics {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .forecast-metrics .summary-card {
+        padding: 20px;
+    }
+
+    .forecast-metrics .summary-card p {
+        font-size: 28px;
+    }
+
+    .forecast-recommendation {
+        padding: 20px;
+    }
+
+}
+
+/* ========================================
+   ANALYTICS AND REPORTING
+======================================== */
+
+/* Reporting information notice */
+
+.analytics-notice {
+    background-color: #fff8e1;
+    border-left: 5px solid #e0ad00;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.analytics-notice h3 {
+    color: #806000;
+    margin-top: 0;
+}
+
+.analytics-notice p {
+    color: #665500;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+
+/* Analytics sections */
+
+.analytics-section {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+.analytics-section h2 {
+    color: #198754;
+    margin-top: 0;
+}
+
+.analytics-section > p {
+    color: #555555;
+    line-height: 1.6;
+}
+
+
+/* Analytics summary cards */
+
+.analytics-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+.analytics-summary .summary-card {
+    background-color: #f4f7f4;
+    padding: 25px;
+    border-radius: 12px;
+    border-top: 4px solid #198754;
+    text-align: center;
+}
+
+.analytics-summary .summary-card h3 {
+    color: #555555;
+    font-size: 17px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.analytics-summary .summary-card p {
+    color: #198754;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* Best-selling food highlight */
+
+.analytics-highlight {
+    background-color: #e8f5e9;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 5px solid #198754;
+    margin-top: 25px;
+}
+
+.analytics-highlight h3 {
+    color: #198754;
+    margin-top: 0;
+}
+
+.analytics-highlight p {
+    font-size: 26px;
+    font-weight: bold;
+    color: #198754;
+    margin: 10px 0;
+}
+
+.analytics-highlight span {
+    color: #555555;
+    font-size: 16px;
+}
+
+
+/* Analytics table */
+
+.analytics-table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.analytics-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.analytics-table th {
+    background-color: #198754;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+.analytics-table td {
+    padding: 15px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.analytics-table tbody tr:hover {
+    background-color: #f4f7f4;
+}
+
+
+/* Expired inventory card */
+
+.analytics-summary .expired-card {
+    border-top-color: #dc3545;
+}
+
+.analytics-summary .expired-card p {
+    color: #dc3545;
+}
+
+
+/* Expiring inventory card */
+
+.analytics-summary .expiring-card {
+    border-top-color: #e0ad00;
+}
+
+.analytics-summary .expiring-card p {
+    color: #b58105;
+}
+
+
+/* Food waste reduction recommendations */
+
+.analytics-recommendation {
+    background-color: #e5f3eb;
+    border-left: 5px solid #198754;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.analytics-recommendation h3 {
+    color: #198754;
+    margin-top: 0;
+}
+
+.analytics-recommendation p {
+    color: #333333;
+    line-height: 1.7;
+}
+
+
+/* Responsive analytics design */
+
+@media (max-width: 768px) {
+
+    .analytics-summary {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .analytics-section {
+        padding: 20px;
+    }
+
+    .analytics-summary .summary-card {
+        padding: 20px;
+    }
+
+    .analytics-summary .summary-card p {
+        font-size: 26px;
+    }
+
+    .analytics-table th,
+    .analytics-table td {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .analytics-notice,
+    .analytics-highlight,
+    .analytics-recommendation {
+        padding: 20px;
+    }
+
+}
+
+/* ========================================
+   ANALYTICS CHART STYLING
+   ======================================== */
+
+.analytics-chart-container {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+.analytics-chart-container canvas {
+    max-width: 100%;
+}
+
+.doughnut-container {
+    max-width: 550px;
+    height: 380px;
+    margin: 25px auto;
+}
+
+.chart-note {
+    background-color: #f4f7f4;
+    border-left: 4px solid #198754;
+    padding: 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #555555;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+.chart-empty {
+    background-color: #f4f7f4;
+    border: 2px dashed #cccccc;
+    border-radius: 10px;
+    padding: 30px;
+    margin-top: 25px;
+    text-align: center;
+    color: #666666;
+    height: auto;
+    box-sizing: border-box;
+}
+
+.chart-empty h3 {
+    color: #198754;
+    margin-top: 0;
+}
+
+.chart-empty p {
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+
+/* Responsive Chart Styling */
+
+@media (max-width: 768px) {
+
+    .analytics-chart-container {
+        height: 280px;
+        margin-top: 20px;
+    }
+
+    .doughnut-container {
+        height: 320px;
+    }
+
+    .chart-note {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .chart-empty {
+        height: auto;
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .analytics-chart-container {
+        height: 250px;
+    }
+
+    .doughnut-container {
+        height: 300px;
+    }
+
+    .chart-empty {
+        height: auto;
+    }
+
+}
+
+
+/* ========================================
+   LOGIN AND AUTHENTICATION
+======================================== */
+
+.auth-container {
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+.auth-container h2 {
+    color: #198754;
+    text-align: center;
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.auth-description {
+    color: #555555;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.auth-container .form-group {
+    margin-bottom: 25px;
+}
+
+.auth-container .form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333333;
+}
+
+.auth-container .form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.auth-container .form-group input:focus {
+    outline: 2px solid #198754;
+    border-color: #198754;
+}
+
+.auth-button {
+    width: 100%;
+    padding: 14px;
+    background-color: #198754;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.auth-button:hover {
+    background-color: #146c43;
+}
+
+.auth-error {
+    background-color: #f8d7da;
+    color: #842029;
+    border-left: 4px solid #dc3545;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #dddddd;
+}
+
+.auth-footer p {
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+
+    .auth-container {
+        padding: 25px;
+        margin: 20px auto;
+    }
+
+    .auth-container h2 {
+        font-size: 24px;
+    }
+
+}
+
+
+/* ========================================
+   USER REGISTRATION
+======================================== */
+
+.auth-container .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 16px;
+    background-color: white;
+    box-sizing: border-box;
+}
+
+.auth-container .form-group select:focus {
+    outline: 2px solid #198754;
+    border-color: #198754;
+}
+
+.auth-container input[readonly] {
+    background-color: #f4f7f4;
+    color: #555555;
+    cursor: default;
+}
+
+.auth-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border-left: 4px solid #198754;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+}
+
+.auth-footer .back-button {
+    display: inline-block;
+    margin-left: 0;
+}
+
+/* ========================================
+   ADMINISTRATION PANEL
+======================================== */
+
+.admin-panel {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 5px solid #198754;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+.admin-panel h2 {
+    color: #198754;
+    margin-top: 0;
+}
+
+.admin-panel p {
+    color: #555555;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .admin-panel {
+        padding: 20px;
+    }
+}
+
+
+/* ========================================
+   NAVIGATION BAR AND LOGOUT STYLING
+======================================== */
+
+nav.navbar {
+    background-color: #198754;
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav.navbar h2 {
+    margin: 0;
+    color: white;
+    font-size: 26px;
+}
+
+.navbar .navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-left: auto;
+}
+
+.navbar .user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.navbar .user-name {
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.navbar .user-role {
+    color: #d9f2e3;
+    font-size: 13px;
+}
+
+.navbar .logout-form {
+    margin: 0;
+    padding: 0;
+}
+
+.navbar .logout-button {
+    background-color: white;
+    color: #198754;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.navbar .logout-button:hover {
+    background-color: #e8f5e9;
+}
+
+/* Mobile responsive navigation */
+
+@media (max-width: 600px) {
+
+    nav.navbar {
+        padding: 15px 20px;
+    }
+
+    .navbar .navbar-user {
+        width: 100%;
+        justify-content: space-between;
+        margin-left: 0;
+        gap: 10px;
+    }
+
+    .navbar .user-details {
+        min-width: 0;
+    }
+
+    .navbar .user-name {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .navbar .user-role {
+        font-size: 12px;
+    }
+
+    .navbar .logout-button {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+}
+
+
+/* ========================================
+   ACCESS DENIED ERROR PAGE
+======================================== */
+
+.error-container {
+    max-width: 550px;
+    margin: 60px auto;
+    padding: 45px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.error-icon {
+    color: #dc3545;
+    margin-bottom: 15px;
+}
+
+.error-code {
+    font-size: 80px;
+    color: #dc3545;
+    margin: 0;
+}
+
+.error-container h2 {
+    color: #198754;
+    font-size: 30px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.error-container p {
+    color: #555555;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.error-container .dashboard-button {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+/* Mobile responsive error page */
+
+@media (max-width: 600px) {
+
+    .error-container {
+        margin: 30px auto;
+        padding: 25px;
+    }
+
+    .error-code {
+        font-size: 60px;
+    }
+
+    .error-container h2 {
+        font-size: 25px;
+    }
+
+    .error-container p {
+        font-size: 14px;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE AND TABLET RESPONSIVE DESIGN
+   ======================================== */
+
+@media screen and (max-width: 768px) {
+
+    .container {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .welcome {
+        margin-bottom: 30px;
+    }
+
+    .welcome h1 {
+        font-size: 28px;
+    }
+
+    .welcome p {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+    }
+
+    .inventory-table-container,
+    .waste-table-container,
+    .sales-table-container {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .inventory-table,
+    .waste-table,
+    .sales-table {
+        min-width: 550px;
+    }
+
+    .dashboard-button,
+    .back-button {
+        box-sizing: border-box;
+        max-width: 100%;
+    }
+
+    .form-container,
+    .auth-container {
+        box-sizing: border-box;
+        width: 100%;
+    }
+}
+
+/* Small mobile screens */
+
+@media screen and (max-width: 480px) {
+
+    .welcome h1 {
+        font-size: 24px;
+    }
+
+    .welcome p {
+        font-size: 15px;
+    }
+
+    .container {
+        padding: 0 12px;
+    }
+
+    .dashboard-card {
+        padding: 18px;
+    }
+
+    .inventory-section,
+    .waste-section,
+    .sales-section {
+        padding: 15px;
+    }
+
+    .back-button {
+        margin-left: 0;
+    }
+}
+
+

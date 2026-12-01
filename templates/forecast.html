@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Demand Forecasting - FoodWise</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    {% include 'pwa_head.html' %}      
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>FoodWise</h2>
+    </nav>
+
+    <main class="container">
+
+        <!-- Page heading -->
+        <section class="welcome">
+
+            <h1>Demand Forecasting</h1>
+
+            <p>{{ restaurant_name }}</p>
+
+            <p>
+                Predict food demand using historical sales
+                and machine learning.
+            </p>
+
+            <a href="{{ url_for('dashboard', restaurant_id=restaurant_id) }}"
+               class="back-button">
+                Back to Dashboard
+            </a>
+
+        </section>
+
+        <!-- Historical dataset notice -->
+        <section class="forecast-notice">
+
+            <h3>Historical Demonstration Forecast</h3>
+
+            <p>
+                This forecast is generated using the historical
+                Mendeley restaurant sales dataset.
+                It does not represent current restaurant demand.
+            </p>
+
+        </section>
+
+        <!-- Forecast summary -->
+        <section class="forecast-summary">
+
+            <div class="summary-card">
+                <h3>Forecast Date</h3>
+                <p>{{ forecast_date }}</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Day of the Week</h3>
+                <p>{{ forecast_day }}</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Predicted Demand</h3>
+                <p>{{ total_predicted }} portions</p>
+            </div>
+
+        </section>
+
+        <!-- Predicted food demand -->
+        <section class="forecast-section">
+
+            <h2>Predicted Food Demand</h2>
+
+            <p>
+                Estimated portions required for each food item.
+            </p>
+
+            <div class="forecast-table-container">
+
+                <table class="forecast-table">
+
+                    <thead>
+                        <tr>
+                            <th>Food Name</th>
+                            <th>Predicted Demand</th>
+                            <th>Suggested Preparation</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in forecast_results %}
+
+                        <tr>
+                            <td>{{ item.food_name }}</td>
+
+                            <td>
+                                {{ item.predicted_demand }} portions
+                            </td>
+
+                            <td>
+                                {{ item.predicted_demand }} portions
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="3">
+                                No forecast results available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Machine learning performance -->
+        <section class="forecast-section">
+
+            <h2>Machine Learning Model Performance</h2>
+
+            <p>Model: {{ model_name }}</p>
+
+            <p>
+                Evaluation results from historical testing data.
+            </p>
+
+            <div class="forecast-metrics">
+
+                <div class="summary-card">
+
+                    <h3>Mean Absolute Error (MAE)</h3>
+
+                    <p>{{ "%.2f"|format(mae) }}</p>
+
+                    <span>Average absolute prediction error</span>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <h3>Root Mean Squared Error (RMSE)</h3>
+
+                    <p>{{ "%.2f"|format(rmse) }}</p>
+
+                    <span>Prediction error with greater weight
+                          on larger errors</span>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <h3>R² Score</h3>
+
+                    <p>{{ "%.4f"|format(r2) }}</p>
+
+                    <span>Model's explained variance</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Preparation recommendation -->
+        <section class="forecast-recommendation">
+
+            <h3>Food Preparation Recommendation</h3>
+
+            <p>
+                Use the predicted demand as a starting point
+                for planning food preparation and reducing
+                unnecessary overproduction.
+            </p>
+
+            <p>
+                Restaurant managers should also consider
+                available inventory, reservations, special
+                events and other factors before making
+                final preparation decisions.
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

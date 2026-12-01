@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Sale - FoodWise</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    {% include 'pwa_head.html' %}      
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>FoodWise</h2>
+    </nav>
+
+    <main class="container">
+
+        <section class="welcome">
+
+            <h1>Edit Sale</h1>
+
+            <p>{{ restaurant_name }}</p>
+
+            <p>Update your existing sales record.</p>
+
+        </section>
+
+        <section class="form-container">
+
+            <form method="POST">
+
+                <div class="form-group">
+
+                    <label for="food_name">Food Name</label>
+
+                    <input type="text"
+                           id="food_name"
+                           name="food_name"
+                           value="{{ sale_record[1] }}"
+                           maxlength="100"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="quantity_sold">Quantity Sold</label>
+
+                    <input type="number"
+                           id="quantity_sold"
+                           name="quantity_sold"
+                           value="{{ sale_record[2] }}"
+                           min="1"
+                           max="2147483647"
+                           step="1"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="unit_price">Unit Price (£)</label>
+
+                    <input type="number"
+                           id="unit_price"
+                           name="unit_price"
+                           value="{{ sale_record[3] }}"
+                           min="0"
+                           max="99999999.99"
+                           step="0.01"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="sale_date">Sale Date</label>
+
+                    <input type="date"
+                           id="sale_date"
+                           name="sale_date"
+                           value="{{ sale_record[4] }}"
+                           required>
+
+                </div>
+
+                <button type="submit" class="dashboard-button">
+                    Update Sale
+                </button>
+
+                <a href="{{ url_for('sales', restaurant_id=restaurant_id) }}"
+                   class="back-button">
+                    Cancel
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

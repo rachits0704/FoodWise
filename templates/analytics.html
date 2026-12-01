@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics and Reporting - FoodWise</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+    {% include 'pwa_head.html' %}
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>FoodWise</h2>
+    </nav>
+
+    <main class="container">
+
+        <!-- Page Heading -->
+        <section class="welcome">
+
+            <h1>Analytics and Reporting</h1>
+
+            <p>{{ restaurant_name }}</p>
+
+            <p>
+                Monitor restaurant sales, food waste
+                and inventory performance.
+            </p>
+
+            <a href="{{ url_for('dashboard', restaurant_id=restaurant_id) }}"
+               class="back-button">
+                Back to Dashboard
+            </a>
+
+        </section>
+
+
+        <!-- Reporting Information -->
+        <section class="analytics-notice">
+
+            <h3>Reporting Information</h3>
+
+            <p>
+                Sales and food waste statistics include all
+                recorded dates. Inventory expiry statistics
+                are based on the current date.
+            </p>
+
+            {% if restaurant_id == 2 %}
+
+            <p>
+                This demonstration restaurant uses historical
+                sales data. Revenue calculated using simulated
+                prices is illustrative and does not represent
+                actual historical revenue.
+            </p>
+
+            <p>
+                The historical dataset covers 4 October 2013
+                to 7 November 2015. The first and last months
+                contain partial-month data.
+            </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Sales Analytics -->
+        <section class="analytics-section">
+
+            <h2>Sales Analytics</h2>
+
+            <p>Overview of recorded restaurant sales.</p>
+
+            <div class="analytics-summary">
+
+                <div class="summary-card">
+
+                    <h3>Total Sales Records</h3>
+
+                    <p>{{ total_sales_records }}</p>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <h3>Total Portions Sold</h3>
+
+                    <p>{{ total_portions }}</p>
+
+                </div>
+
+                <div class="summary-card">
+
+                    {% if restaurant_id == 2 %}
+
+                    <h3>Total Revenue (Simulated Prices)</h3>
+
+                    {% else %}
+
+                    <h3>Total Revenue</h3>
+
+                    {% endif %}
+
+                    <p>£{{ "%.2f"|format(total_revenue) }}</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Best-Selling Food -->
+            <div class="analytics-highlight">
+
+                <h3>Best-Selling Food</h3>
+
+                {% if best_selling_food %}
+
+                <p>{{ best_selling_food[0] }}</p>
+
+                <span>
+                    {{ best_selling_food[1] }} portions sold
+                </span>
+
+                {% else %}
+
+                <p>No sales data available.</p>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- CHART 1: Monthly Sales Trend -->
+        <section class="analytics-section">
+
+            <h2>Monthly Sales Trend</h2>
+
+            <p>
+                Analyse the total number of food portions
+                sold during each recorded month.
+            </p>
+
+            {% if monthly_sales_labels %}
+
+            <div class="analytics-chart-container">
+
+                <canvas id="monthlySalesChart"
+                        role="img"
+                        aria-label="Monthly sales trend in portions">
+                </canvas>
+
+            </div>
+
+            {% if restaurant_id == 2 %}
+
+            <p class="chart-note">
+                October 2013 and November 2015 contain
+                partial-month data. Lower totals do not
+                necessarily indicate lower customer demand.
+            </p>
+
+            {% endif %}
+
+            {% else %}
+
+            <div class="chart-empty">
+                No sales data available to display this chart.
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- CHART 2: Food Sales Comparison -->
+        <section class="analytics-section">
+
+            <h2>Food Sales Comparison</h2>
+
+            <p>
+                Compare the total portions sold for each
+                food item to identify popular and less
+                popular dishes.
+            </p>
+
+            {% if food_sales_labels %}
+
+            <div class="analytics-chart-container">
+
+                <canvas id="foodSalesChart"
+                        role="img"
+                        aria-label="Total portions sold by food item">
+                </canvas>
+
+            </div>
+
+            {% else %}
+
+            <div class="chart-empty">
+                No food sales data available.
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- CHART 3: Monthly Revenue Trend -->
+        <section class="analytics-section">
+
+            <h2>Monthly Revenue Trend</h2>
+
+            <p>
+                Monitor monthly sales revenue calculated
+                using quantity sold and unit price.
+            </p>
+
+            {% if restaurant_id == 2 %}
+
+            <p>
+                <strong>Note:</strong>
+                Revenue is calculated using simulated prices
+                and is for demonstration purposes only.
+            </p>
+
+            {% endif %}
+
+            {% if monthly_revenue_labels %}
+
+            <div class="analytics-chart-container">
+
+                <canvas id="monthlyRevenueChart"
+                        role="img"
+                        aria-label="Monthly revenue in British pounds">
+                </canvas>
+
+            </div>
+
+            {% if restaurant_id == 2 %}
+
+            <p class="chart-note">
+                The first and last months contain partial-month
+                sales data.
+            </p>
+
+            {% endif %}
+
+            {% else %}
+
+            <div class="chart-empty">
+                No revenue data available.
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Food Waste Analytics -->
+        <section class="analytics-section">
+
+            <h2>Food Waste Analytics</h2>
+
+            <p>
+                Monitor recorded food waste quantities.
+            </p>
+
+            <div class="analytics-summary">
+
+                <div class="summary-card">
+
+                    <h3>Total Waste Records</h3>
+
+                    <p>{{ total_waste_records }}</p>
+
+                </div>
+
+            </div>
+
+            <h3>Food Waste by Measurement Unit</h3>
+
+            <div class="analytics-table-container">
+
+                <table class="analytics-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Measurement Unit</th>
+                            <th>Total Waste Quantity</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in waste_summary %}
+
+                        <tr>
+
+                            <td>{{ item[0] }}</td>
+
+                            <td>
+                                {{ "%.2f"|format(item[1]) }}
+                                {{ item[0] }}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="2">
+                                No food waste records available.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHART 4: Food Waste by Reason -->
+        <section class="analytics-section">
+
+            <h2>Food Waste by Reason</h2>
+
+            <p>
+                Identify the most frequently recorded
+                reasons for food waste.
+            </p>
+
+            {% if total_waste_records > 0 %}
+
+            <div class="analytics-chart-container doughnut-container">
+
+                <canvas id="wasteReasonChart"
+                        role="img"
+                        aria-label="Number of food waste records by reason">
+                </canvas>
+
+            </div>
+
+            <p class="chart-note">
+                This chart displays the number of waste records
+                for each reason, not the total quantity wasted.
+                Different measurement units are not combined.
+            </p>
+
+            {% else %}
+
+            <div class="chart-empty">
+
+                <h3>No Food Waste Data</h3>
+
+                <p>
+                    Record food waste to display the
+                    distribution of waste reasons.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Inventory Analytics -->
+        <section class="analytics-section">
+
+            <h2>Inventory Analytics</h2>
+
+            <p>
+                Monitor inventory records and ingredient
+                expiry dates.
+            </p>
+
+            <div class="analytics-summary">
+
+                <div class="summary-card">
+
+                    <h3>Total Inventory Items</h3>
+
+                    <p>{{ total_inventory_items }}</p>
+
+                </div>
+
+                <div class="summary-card expired-card">
+
+                    <h3>Expired Items</h3>
+
+                    <p>{{ expired_items }}</p>
+
+                </div>
+
+                <div class="summary-card expiring-card">
+
+                    <h3>Expiring Within 7 Days</h3>
+
+                    <p>{{ expiring_items }}</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHART 5: Inventory Expiry Status -->
+        <section class="analytics-section">
+
+            <h2>Inventory Expiry Status</h2>
+
+            <p>
+                View the distribution of inventory records
+                according to their expiry status.
+            </p>
+
+            {% if total_inventory_items > 0 %}
+
+            <div class="analytics-chart-container doughnut-container">
+
+                <canvas id="inventoryStatusChart"
+                        role="img"
+                        aria-label="Inventory records by expiry status">
+                </canvas>
+
+            </div>
+
+            <p class="chart-note">
+                Expired items have an expiry date before today.
+                Expiring items have an expiry date between today
+                and the next seven days, inclusive.
+                Other items include later expiry dates and
+                items without a recorded expiry date.
+            </p>
+
+            {% else %}
+
+            <div class="chart-empty">
+
+                <h3>No Inventory Data</h3>
+
+                <p>
+                    Add ingredients to the inventory
+                    to display their expiry status.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Recommendations -->
+        <section class="analytics-recommendation">
+
+            <h3>Food Waste Reduction Recommendations</h3>
+
+            <p>
+                Review sales patterns before planning
+                daily food preparation.
+            </p>
+
+            <p>
+                Monitor ingredient expiry dates regularly
+                to reduce unnecessary spoilage.
+            </p>
+
+            <p>
+                Review food waste records to identify
+                opportunities for reducing overproduction
+                and improving inventory management.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript Charts -->
+    <script>
+
+        // ========================================
+        // CHART 1: Monthly Sales Trend
+        // ========================================
+
+        const monthlySalesLabels =
+            {{ monthly_sales_labels | tojson }};
+
+        const monthlySalesValues =
+            {{ monthly_sales_values | tojson }};
+
+        const monthlySalesCanvas =
+            document.getElementById("monthlySalesChart");
+
+        if (monthlySalesCanvas && typeof Chart !== "undefined") {
+
+            new Chart(monthlySalesCanvas, {
+
+                type: "line",
+
+                data: {
+
+                    labels: monthlySalesLabels,
+
+                    datasets: [{
+
+                        label: "Total Portions Sold",
+
+                        data: monthlySalesValues,
+
+                        borderColor: "#198754",
+
+                        backgroundColor: "rgba(25, 135, 84, 0.15)",
+
+                        borderWidth: 3,
+
+                        pointRadius: 4,
+
+                        pointHoverRadius: 7,
+
+                        pointBackgroundColor: "#198754",
+
+                        fill: true,
+
+                        tension: 0
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    plugins: {
+
+                        legend: {
+                            display: true,
+                            position: "bottom"
+                        }
+
+                    },
+
+                    scales: {
+
+                        x: {
+
+                            title: {
+                                display: true,
+                                text: "Month"
+                            }
+
+                        },
+
+                        y: {
+
+                            beginAtZero: true,
+
+                            title: {
+                                display: true,
+                                text: "Portions Sold"
+                            },
+
+                            ticks: {
+                                precision: 0
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+        }
+
+
+        // ========================================
+        // CHART 2: Food Sales Comparison
+        // ========================================
+
+        const foodSalesLabels =
+            {{ food_sales_labels | tojson }};
+
+        const foodSalesValues =
+            {{ food_sales_values | tojson }};
+
+        const foodSalesCanvas =
+            document.getElementById("foodSalesChart");
+
+        if (foodSalesCanvas && typeof Chart !== "undefined") {
+
+            new Chart(foodSalesCanvas, {
+
+                type: "bar",
+
+                data: {
+
+                    labels: foodSalesLabels,
+
+                    datasets: [{
+
+                        label: "Total Portions Sold",
+
+                        data: foodSalesValues,
+
+                        backgroundColor: "rgba(25, 135, 84, 0.8)",
+
+                        borderColor: "#198754",
+
+                        borderWidth: 1,
+
+                        borderRadius: 5,
+
+                        hoverBackgroundColor: "#146c43",
+
+                        maxBarThickness: 80
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    plugins: {
+
+                        legend: {
+                            display: true,
+                            position: "bottom"
+                        }
+
+                    },
+
+                    scales: {
+
+                        x: {
+
+                            title: {
+                                display: true,
+                                text: "Food Item"
+                            }
+
+                        },
+
+                        y: {
+
+                            beginAtZero: true,
+
+                            title: {
+                                display: true,
+                                text: "Portions Sold"
+                            },
+
+                            ticks: {
+                                precision: 0
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+        }
+
+
+        // ========================================
+        // CHART 3: Monthly Revenue Trend
+        // ========================================
+
+        const monthlyRevenueLabels =
+            {{ monthly_revenue_labels | tojson }};
+
+        const monthlyRevenueValues =
+            {{ monthly_revenue_values | tojson }};
+
+        const monthlyRevenueCanvas =
+            document.getElementById("monthlyRevenueChart");
+
+        const revenueLabel =
+            {% if restaurant_id == 2 %}
+                "Monthly Revenue (Simulated Prices)"
+            {% else %}
+                "Monthly Revenue"
+            {% endif %};
+
+        if (monthlyRevenueCanvas && typeof Chart !== "undefined") {
+
+            new Chart(monthlyRevenueCanvas, {
+
+                type: "line",
+
+                data: {
+
+                    labels: monthlyRevenueLabels,
+
+                    datasets: [{
+
+                        label: revenueLabel,
+
+                        data: monthlyRevenueValues,
+
+                        borderColor: "#0d6efd",
+
+                        backgroundColor: "rgba(13, 110, 253, 0.15)",
+
+                        borderWidth: 3,
+
+                        pointRadius: 4,
+
+                        pointHoverRadius: 7,
+
+                        pointBackgroundColor: "#0d6efd",
+
+                        fill: true,
+
+                        tension: 0
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    plugins: {
+
+                        legend: {
+
+                            display: true,
+
+                            position: "bottom"
+
+                        },
+
+                        tooltip: {
+
+                            callbacks: {
+
+                                label: function(context) {
+
+                                    return revenueLabel + ": " +
+                                        new Intl.NumberFormat("en-GB", {
+                                            style: "currency",
+                                            currency: "GBP"
+                                        }).format(context.parsed.y);
+
+                                }
+
+                            }
+
+                        }
+
+                    },
+
+                    scales: {
+
+                        x: {
+
+                            title: {
+
+                                display: true,
+
+                                text: "Month"
+
+                            }
+
+                        },
+
+                        y: {
+
+                            beginAtZero: true,
+
+                            title: {
+
+                                display: true,
+
+                                text: "Revenue (£)"
+
+                            },
+
+                            ticks: {
+
+                                callback: function(value) {
+
+                                    return "£" +
+                                        value.toLocaleString("en-GB");
+
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+        }
+
+
+        // ========================================
+        // CHART 4: Food Waste by Reason
+        // ========================================
+
+        const wasteReasonLabels =
+            {{ waste_reason_labels | tojson }};
+
+        const wasteReasonValues =
+            {{ waste_reason_values | tojson }};
+
+        const wasteReasonCanvas =
+            document.getElementById("wasteReasonChart");
+
+
+        // Assign a colour to each waste reason
+
+        const wasteColours = {
+
+            "Expired Food": "#dc3545",
+
+            "Spoilage": "#fd7e14",
+
+            "Overproduction": "#e0ad00",
+
+            "Customer Leftovers": "#0d6efd",
+
+            "Preparation Waste": "#198754",
+
+            "Incorrect Order": "#7952b3",
+
+            "Other": "#6c757d"
+
+        };
+
+
+        if (wasteReasonCanvas && typeof Chart !== "undefined") {
+
+            new Chart(wasteReasonCanvas, {
+
+                type: "doughnut",
+
+                data: {
+
+                    labels: wasteReasonLabels,
+
+                    datasets: [{
+
+                        label: "Waste Records",
+
+                        data: wasteReasonValues,
+
+                        backgroundColor: wasteReasonLabels.map(
+                            reason => wasteColours[reason] || "#adb5bd"
+                        ),
+
+                        borderColor: "#ffffff",
+
+                        borderWidth: 3,
+
+                        hoverOffset: 10
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    cutout: "60%",
+
+                    plugins: {
+
+                        legend: {
+
+                            display: true,
+
+                            position: "bottom"
+
+                        },
+
+                        tooltip: {
+
+                            callbacks: {
+
+                                label: function(context) {
+
+                                    const total = wasteReasonValues.reduce(
+                                        (sum, value) => sum + value, 0
+                                    );
+
+                                    const percentage = total > 0
+                                        ? (context.raw / total * 100).toFixed(1)
+                                        : "0.0";
+
+                                    return context.label + ": " +
+                                        context.raw + " records (" +
+                                        percentage + "%)";
+
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+        }
+
+
+        // ========================================
+        // CHART 5: Inventory Expiry Status
+        // ========================================
+
+        const inventoryStatusLabels =
+            {{ inventory_status_labels | tojson }};
+
+        const inventoryStatusValues =
+            {{ inventory_status_values | tojson }};
+
+        const inventoryStatusCanvas =
+            document.getElementById("inventoryStatusChart");
+
+
+        const inventoryColours = {
+
+            "Expired": "#dc3545",
+
+            "Expiring Within 7 Days": "#e0ad00",
+
+            "Other / No Expiry Date": "#6c757d"
+
+        };
+
+
+        if (inventoryStatusCanvas && typeof Chart !== "undefined") {
+
+            new Chart(inventoryStatusCanvas, {
+
+                type: "doughnut",
+
+                data: {
+
+                    labels: inventoryStatusLabels,
+
+                    datasets: [{
+
+                        label: "Inventory Items",
+
+                        data: inventoryStatusValues,
+
+                        backgroundColor: inventoryStatusLabels.map(
+                            status => inventoryColours[status] || "#adb5bd"
+                        ),
+
+                        borderColor: "#ffffff",
+
+                        borderWidth: 3,
+
+                        hoverOffset: 10
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    cutout: "60%",
+
+                    plugins: {
+
+                        legend: {
+
+                            display: true,
+
+                            position: "bottom"
+
+                        },
+
+                        tooltip: {
+
+                            callbacks: {
+
+                                label: function(context) {
+
+                                    const total = inventoryStatusValues.reduce(
+                                        (sum, value) => sum + value, 0
+                                    );
+
+                                    const percentage = total > 0
+                                        ? (context.raw / total * 100).toFixed(1)
+                                        : "0.0";
+
+                                    return context.label + ": " +
+                                        context.raw + " items (" +
+                                        percentage + "%)";
+
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+        }
+
+
+        // ========================================
+        // Handle Chart.js Loading Failure
+        // ========================================
+
+        if (typeof Chart === "undefined") {
+
+            document.querySelectorAll(
+                ".analytics-chart-container"
+            ).forEach(function(container) {
+
+                container.textContent =
+                    "Chart could not load. Please check your internet connection.";
+
+                container.classList.add("chart-empty");
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>

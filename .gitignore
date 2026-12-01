@@ -1,0 +1,43 @@
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# macOS system files
+.DS_Store
+
+# VS Code settings
+.vscode/
+
+# Sensitive information
+.env
+.env.*
+!.env.example
+secrets.json
+credentials.json
+*.pem
+*.key
+
+# Temporary files and logs
+*.log
+*.tmp
+
+# Testing cache
+.pytest_cache/
+
+# Screenshots and report evidence
+screenshots/
+
+# Datasets pending licence verification
+data/raw/
+data/processed/
+
+# Private database backups
+backups/
+*.dump

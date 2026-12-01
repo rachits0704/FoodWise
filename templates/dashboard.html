@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ restaurant_name }} - FoodWise Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    {% include 'pwa_head.html' %}      
+
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+
+    <main class="container">
+
+        <section class="welcome">
+
+            <h1>{{ restaurant_name }} Dashboard</h1>
+
+            <p>Location: {{ restaurant_location }}</p>
+
+            <p>
+                Monitor and manage your restaurant's food waste
+            </p>
+
+            {% if session.get('role') == 'admin' %}
+
+                <a href="{{ url_for('home') }}"
+                   class="back-button">
+
+                    Back to Homepage
+
+                </a>
+
+            {% endif %}
+
+        </section>
+
+        <div class="dashboard-grid">
+
+            <!-- Inventory -->
+
+            <div class="dashboard-card">
+
+                <h3>Inventory</h3>
+
+                <p>Manage food stock and ingredients.</p>
+
+                <a href="{{ url_for('inventory', restaurant_id=restaurant_id) }}"
+                   class="dashboard-button">
+
+                    Open Inventory
+
+                </a>
+
+            </div>
+
+            <!-- Food Waste -->
+
+            <div class="dashboard-card">
+
+                <h3>Food Waste</h3>
+
+                <p>Track food waste and reduce losses.</p>
+
+                <a href="{{ url_for('food_waste', restaurant_id=restaurant_id) }}"
+                   class="dashboard-button">
+
+                    Open Food Waste
+
+                </a>
+
+            </div>
+
+            <!-- Sales -->
+
+            <div class="dashboard-card">
+
+                <h3>Sales</h3>
+
+                <p>Monitor daily food sales.</p>
+
+                <a href="{{ url_for('sales', restaurant_id=restaurant_id) }}"
+                   class="dashboard-button">
+
+                    Open Sales
+
+                </a>
+
+            </div>
+
+            <!-- Demand Forecasting -->
+
+            <div class="dashboard-card">
+
+                <h3>Demand Forecasting</h3>
+
+                <p>Predict future food demand.</p>
+
+                {% if restaurant_id == 2 %}
+
+                    <a href="/dashboard/{{ restaurant_id }}/forecast"
+                       class="dashboard-button">
+
+                        Open Forecast
+
+                    </a>
+
+                {% else %}
+
+                    <p>
+                        Forecasting is currently available
+                        for the historical demonstration
+                        restaurant.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+            <!-- Analytics and Reporting -->
+
+            <div class="dashboard-card">
+
+                <h3>Analytics and Reporting</h3>
+
+                <p>
+                    Analyse sales, food waste and
+                    inventory performance.
+                </p>
+
+                <a href="{{ url_for('analytics', restaurant_id=restaurant_id) }}"
+                   class="dashboard-button">
+
+                    Open Analytics
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

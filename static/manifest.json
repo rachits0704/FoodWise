@@ -1,0 +1,26 @@
+
+{
+    "id": "/",
+    "name": "FoodWise - Smart Food Waste Management",
+    "short_name": "FoodWise",
+    "description": "Smart Food Waste Monitoring and Demand Forecasting System",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#f4f7f4",
+    "theme_color": "#198754",
+    "icons": [
+        {
+            "src": "/static/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/static/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}

@@ -1,0 +1,57 @@
+
+<nav class="navbar">
+
+    <h2>FoodWise</h2>
+
+    {% if session.get('user_id') %}
+
+        <div class="navbar-user">
+
+            <!-- User Details -->
+            <div class="user-details">
+
+                <span class="user-name">
+                    {{ session.get('full_name') }}
+                </span>
+
+                <span class="user-role">
+
+                    {% if session.get('role') == 'admin' %}
+
+                        Administrator
+
+                    {% else %}
+
+                        Restaurant Manager
+
+                    {% endif %}
+
+                </span>
+
+            </div>
+
+            <!-- Logout Form -->
+            <form method="POST"
+                  action="{{ url_for('logout') }}"
+                  class="logout-form">
+
+                <input type="hidden"
+                       name="logout_token"
+                       value="{{ logout_token }}">
+
+                <button type="submit"
+                        class="logout-button">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    {% endif %}
+
+</nav>
+
+<!-- PWA Service Worker Registration -->
+<script src="{{ url_for('static', filename='js/pwa.js') }}"></script>
+

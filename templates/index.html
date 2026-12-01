@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FoodWise - Homepage</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% include 'pwa_head.html' %}
+
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+
+    <main class="container">
+
+        <section class="welcome">
+
+            <h1>Welcome to FoodWise</h1>
+
+            <p>
+                Smart Food Waste Monitoring and
+                Demand Forecasting System
+            </p>
+
+            <p>
+                Select a restaurant to access its dashboard.
+            </p>
+
+        </section>
+
+        {% if session.get('role') == 'admin' %}
+
+            <section class="admin-panel">
+
+                <h2>Administration</h2>
+
+                <p>
+                    Create restaurant manager accounts
+                    and assign restaurant access.
+                </p>
+
+                <a href="{{ url_for('register') }}"
+                   class="dashboard-button">
+
+                    Create User Account
+
+                </a>
+
+            </section>
+
+        {% endif %}
+
+        <div class="dashboard-grid">
+
+            {% for restaurant in restaurants %}
+
+                <div class="dashboard-card">
+
+                    <h3>{{ restaurant[1] }}</h3>
+
+                    <p>Location: {{ restaurant[2] }}</p>
+
+                    <a href="{{ url_for('dashboard', restaurant_id=restaurant[0]) }}"
+                       class="dashboard-button">
+
+                        Open Dashboard
+
+                    </a>
+
+                </div>
+
+            {% else %}
+
+                <p>No restaurants available.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

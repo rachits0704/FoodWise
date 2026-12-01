@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Record Food Waste - FoodWise</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% include 'pwa_head.html' %}
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>FoodWise</h2>
+    </nav>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>Record Food Waste</h1>
+            <p>{{ restaurant_name }}</p>
+            <p>Enter the details of wasted food.</p>
+        </section>
+
+        <section class="form-container">
+
+            <form method="POST">
+
+                <div class="form-group">
+                    <label for="food_name">Food Name</label>
+                    <input type="text"
+                           id="food_name"
+                           name="food_name"
+                           placeholder="Enter food name"
+                           maxlength="100"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input type="number"
+                           id="quantity"
+                           name="quantity"
+                           placeholder="Enter wasted quantity"
+                           min="0.01"
+                           max="99999999.99"
+                           step="0.01"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="unit">Unit</label>
+
+                    <select id="unit" name="unit" required>
+                        <option value="">Select a unit</option>
+                        <option value="kg">Kilograms (kg)</option>
+                        <option value="g">Grams (g)</option>
+                        <option value="L">Litres (L)</option>
+                        <option value="ml">Millilitres (ml)</option>
+                        <option value="pcs">Pieces (pcs)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="reason">Reason for Waste</label>
+
+                    <select id="reason" name="reason" required>
+                        <option value="">Select a reason</option>
+                        <option value="Expired Food">Expired Food</option>
+                        <option value="Spoilage">Spoilage</option>
+                        <option value="Overproduction">Overproduction</option>
+                        <option value="Customer Leftovers">Customer Leftovers</option>
+                        <option value="Preparation Waste">Preparation Waste</option>
+                        <option value="Incorrect Order">Incorrect Order</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="waste_date">Waste Date</label>
+                    <input type="date"
+                           id="waste_date"
+                           name="waste_date"
+                           required>
+                </div>
+
+                <button type="submit" class="dashboard-button">
+                    Save Waste Record
+                </button>
+
+                <a href="{{ url_for('food_waste', restaurant_id=restaurant_id) }}"
+                   class="back-button">
+                    Cancel
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
