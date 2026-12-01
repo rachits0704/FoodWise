@@ -31,8 +31,7 @@ credentials.json
 # Testing cache
 .pytest_cache/
 
-# Screenshots and report evidence
-screenshots/
+
 
 # Datasets pending licence verification
 data/raw/
